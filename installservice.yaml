@@ -1,0 +1,11 @@
+--
+- name: Installing Packages
+- hosts: all 
+- tasks:
+    - name: Installing PAckages
+    - apt:
+       - name:
+         - httpd
+         - nginx
+         - docker.io
+      state: present
