@@ -1,11 +1,11 @@
 --
 - name: Installing Packages
-- hosts: all 
+- hosts: localhost
+- gather_facts: false
 - tasks:
     - name: Installing PAckages
     - apt:
        - name:
-         - httpd
          - nginx
          - docker.io
       state: present
