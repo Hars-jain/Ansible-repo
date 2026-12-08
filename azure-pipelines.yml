@@ -3,11 +3,36 @@
 # Add steps that build, run tests, deploy, and more:
 # https://aka.ms/yaml
 
-trigger: none
+trigger:
+  branches:
+    include:
+      - main
 
-pool:
-  name: MySelfHostedAgent
+stages:
 
-steps:
-- script: echo "Hello from self-hosted agent"
-  displayName: Test   
+- stage: Lint
+  jobs:
+  - job: Lint
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    - checkout: self
+    - script: |
+        pip install ansible-lint
+        ansible-lint playbook.yml
+      displayName: 'Lint Playbook'
+
+- stage: Deploy
+  dependsOn: Lint
+  jobs:
+  - deployment: Deploy
+    pool:
+      name: 'MySelfHostedAgent'
+    environment: 'prod'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - checkout: self
+          - script: ansible-playbook -i inventories/hosts.ini playbook.yml
+            displayName: 'Run Playbook on Self Hosted VM'
