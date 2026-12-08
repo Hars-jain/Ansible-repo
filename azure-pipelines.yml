@@ -14,7 +14,7 @@ stages:
   jobs:
   - job: Lint
     pool:
-      vmImage: 'ubuntu-latest'
+      vmImage: 'MySelfHostedAgent'
     steps:
     - checkout: self
     - script: |
