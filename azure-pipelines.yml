@@ -14,12 +14,10 @@ stages:
   jobs:
   - job: Lint
     pool:
-      vmImage: 'MySelfHostedAgent'
+      name: MySelfHostedAgent
     steps:
     - checkout: self
-    - script: |
-        pip install ansible-lint
-        ansible-lint playbook.yml
+    - script: ansible-lint playbook.yml
       displayName: 'Lint Playbook'
 
 - stage: Deploy
@@ -27,7 +25,7 @@ stages:
   jobs:
   - deployment: Deploy
     pool:
-      name: 'MySelfHostedAgent'
+      name: MySelfHostedAgent
     environment: 'prod'
     strategy:
       runOnce:
@@ -35,4 +33,4 @@ stages:
           steps:
           - checkout: self
           - script: ansible-playbook -i inventories/hosts.ini playbook.yml
-            displayName: 'Run Playbook on Self Hosted VM'
+            displayName: 'Run Playbook'
