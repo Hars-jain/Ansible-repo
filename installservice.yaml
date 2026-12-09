@@ -6,6 +6,6 @@
     - name: Installing PAckages
       apt:
         name:
-         - nginx
-         - docker.io
+          - nginx
+          - docker.io
         state: present
