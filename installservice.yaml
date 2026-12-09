@@ -4,7 +4,7 @@
   gather_facts: false
   tasks:
     - name: Installing PAckages
-      apt:
+      ansible.builtin.apt:
         name:
           - nginx
           - docker.io
