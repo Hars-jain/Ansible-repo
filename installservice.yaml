@@ -4,7 +4,7 @@
   gather_facts: false
   tasks:
     - name: Installing PAckages
-    - apt:
+      apt:
         name:
          - nginx
          - docker.io
